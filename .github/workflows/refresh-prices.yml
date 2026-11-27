@@ -1,0 +1,26 @@
+name: Refresh public prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2,14 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: public-prices
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the public Qianliu price catalog
+        run: node update-prices.mjs
+      - name: Publish changed rates
+        run: |
+          if git diff --quiet -- prices.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git commit -m "Update public group prices"
+          git push
