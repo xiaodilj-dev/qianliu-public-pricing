@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "schema_version": "1.1",
+  "data": {
+    "site_name": "千流 API",
+    "site_domain": "www.plusapi.cn",
+    "currency": "USD",
+    "price_unit": "per_1m_tokens",
+    "updated_at": "2026-11-27T09:28:00.000Z",
+    "models": [
+      {
+        "group_name": "Claude-Code-1",
+        "model_name": "claude-fable-5-2",
+        "enabled": true,
+        "input_price": 1.835288,
+        "output_price": 9.17644,
+        "cache_input_price": 0.0458822,
+        "cache_create_price": 2.29411,
+        "cache_create_price_1h": 3.670576,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Claude-Code-2",
+        "model_name": "claude-fable-5-2",
+        "enabled": true,
+        "input_price": 3.058848,
+        "output_price": 15.29424,
+        "cache_input_price": 0.0764712,
+        "cache_create_price": 3.82356,
+        "cache_create_price_1h": 6.117696,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "deepseek-1",
+        "model_name": "deepseek-v4-pro-0813",
+        "enabled": true,
+        "input_price": 1.8876,
+        "output_price": 5.6628,
+        "cache_input_price": 0.062913708,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Azure-Gpt-1",
+        "model_name": "gpt-4o-mini",
+        "enabled": true,
+        "input_price": 0.00858,
+        "output_price": 0.03432,
+        "cache_input_price": 0.00429,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。目录预告下架时间 2027-01-13T16:00:00.000Z。"
+      }
+    ]
+  }
+}

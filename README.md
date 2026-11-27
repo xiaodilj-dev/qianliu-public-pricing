@@ -1,0 +1,7 @@
+# 千流 API 公开分组价目
+
+[prices.json](prices.json) 提供按美元计价的普通文本 API 价格，每一行对应一个模型和一个分组。输入、输出、缓存读取及两种写入时长分别列价，单位均为每百万 token。没有公开报价的字段取 `null`。
+
+当前选取 Claude Code、DeepSeek 和 GPT 的四条路线。视频秒数、视频 token、图片档位及长上下文等费用请在千流模型详情按实际规格核对。[千流模型广场](https://www.plusapi.cn/pricing)
+
+更新程序读取千流的[公开价目](https://www.plusapi.cn/api/pricing_new)，按普通输入价 `2 × 模型倍率 × 分组倍率` 计算，输出和缓存费用再乘以各自的倍率。GitHub Actions 每天检查两次，价格或收录行变更时才更新文件。遇到新的计费字段或分组覆盖规则会停止更新，留待人工核对。`updated_at` 表示本文件上次变更时间。
