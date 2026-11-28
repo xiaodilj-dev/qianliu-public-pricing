@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-11-28T10:38:29.101Z",
+    "updated_at": "2026-11-28T15:06:21.896Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -28,6 +28,28 @@
         "cache_input_price": 0.0764712,
         "cache_create_price": 3.82356,
         "cache_create_price_1h": 6.117696,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Claude-Code-1",
+        "model_name": "claude-sonnet-5-5",
+        "enabled": true,
+        "input_price": 0.458822,
+        "output_price": 2.29411,
+        "cache_input_price": 0.0229411,
+        "cache_create_price": 0.5735275,
+        "cache_create_price_1h": 0.917644,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Azure-Claude-1",
+        "model_name": "claude-sonnet-5-5",
+        "enabled": true,
+        "input_price": 1.147068,
+        "output_price": 5.73534,
+        "cache_input_price": 0.0573534,
+        "cache_create_price": 1.433835,
+        "cache_create_price_1h": 2.294136,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
       },
       {
