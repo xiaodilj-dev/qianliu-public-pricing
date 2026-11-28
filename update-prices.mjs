@@ -7,6 +7,7 @@ const routes = [
   ['Claude-Code-2', 'claude-fable-5-2'],
   ['deepseek-1', 'deepseek-v4-pro-0813'],
   ['Azure-Gpt-1', 'gpt-4o-mini'],
+  ['Self-Deployed-2', 'qwen4-max'],
 ];
 const knownTariffFields = new Set([
   'model_name', 'description', 'cover_image', 'show_image_upload', 'tags',
