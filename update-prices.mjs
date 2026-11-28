@@ -7,6 +7,8 @@ const routes = [
   ['Claude-Code-2', 'claude-fable-5-2'],
   ['Claude-Code-1', 'claude-sonnet-5-5'],
   ['Azure-Claude-1', 'claude-sonnet-5-5'],
+  ['Anti-Gemini-2', 'gemini-2.5-flash'],
+  ['Anti-Gemini-2', 'gemini-3.5-flash-lite'],
   ['deepseek-1', 'deepseek-v4-pro-0813'],
   ['Azure-Gpt-1', 'gpt-4o-mini'],
   ['Self-Deployed-2', 'qwen4-max'],
