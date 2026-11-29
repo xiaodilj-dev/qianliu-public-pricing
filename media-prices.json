@@ -1,0 +1,40 @@
+{
+  "provider": "Qianliu API",
+  "provider_type": "reseller",
+  "observed_on": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "currency": "USD",
+  "price_basis": "published prices in prepaid account credits",
+  "models": [
+    {
+      "model_name": "veo_3_1-fast",
+      "group_name": "Discounted-Gemini-2",
+      "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1-fast",
+      "billing_unit": "request",
+      "clip_seconds": 8,
+      "price_per_request": 0.1075
+    },
+    {
+      "model_name": "doubao-seedream-5-5-261028",
+      "group_name": "doubao-image-2",
+      "source": "https://www.plusapi.cn/pricing?keyword=doubao-seedream-5-5-261028",
+      "billing_unit": "image",
+      "output_tiers": [
+        {
+          "label": "1K / 1.5K",
+          "max_pixels_inclusive": 2601123,
+          "price_per_output_image": 0.0221
+        },
+        {
+          "label": "2K",
+          "min_pixels_inclusive": 2601124,
+          "max_pixels_inclusive": 4624220,
+          "price_per_output_image": 0.0387
+        }
+      ],
+      "default_output_tier_when_size_omitted": "2K",
+      "price_per_input_image": 0.00884,
+      "layer_billing": "Count the base image and each output layer separately."
+    }
+  ]
+}
