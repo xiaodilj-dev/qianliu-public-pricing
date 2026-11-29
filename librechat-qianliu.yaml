@@ -1,0 +1,22 @@
+# Qianliu API (千流) for self-hosted LibreChat. Chat Completions only.
+# For an existing librechat.yaml, append the single Qianliu entry under
+# endpoints.custom and keep the other settings. Restart LibreChat after saving.
+# On your own instance, select Qianliu and enter your Self-Deployed-1 group key
+# in the LibreChat UI. Each user supplies their own key and pays for their calls.
+# 可先用一句虚构文本试问，再在千流使用日志里核对模型、分组、token 数和扣费。
+# Current group prices: https://www.plusapi.cn/pricing?keyword=deepseek-v4.1-flash
+version: 1.3.11
+cache: true
+endpoints:
+  custom:
+    - name: Qianliu
+      apiKey: user_provided
+      baseURL: https://www.plusapi.cn/v1
+      models:
+        default:
+          - deepseek-v4.1-flash
+          - glm-5.3-flash
+        fetch: false
+      titleConvo: false
+      summarize: false
+      modelDisplayLabel: Qianliu
