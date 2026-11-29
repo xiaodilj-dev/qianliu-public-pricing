@@ -15,3 +15,9 @@ For a Sonnet 4.5 migration, filter by `model_name=claude-sonnet-5-5` and your to
 For Qwen4 Max, select `model_name=qwen4-max` and `group_name=Self-Deployed-2`. Prices are in prepaid USD account credits per million tokens. For a text request with no caching, multiply uncached input tokens by `input_price` and output tokens by `output_price`, add the two amounts, then divide by one million. [Model and route pricing](https://www.plusapi.cn/pricing?keyword=qwen4-max)
 
 更新程序读取千流的[公开价目](https://www.plusapi.cn/api/pricing_new)，按普通输入价 `2 × 模型倍率 × 分组倍率` 计算，输出和缓存费用再乘以各自的倍率。GitHub Actions 每天检查两次，价格或收录行变更时才更新文件。遇到新的计费字段或分组覆盖规则会停止更新，留待人工核对。`updated_at` 表示本文件上次变更时间。
+
+## 在 LibreChat 试用分组报价
+
+下载 [LibreChat 配置样例](librechat-qianliu.yaml)。已有 `librechat.yaml` 的团队可以把 `Qianliu` 这一项加到 `endpoints.custom`，保留其他设置，重启后由每位试用者在自己的 LibreChat 实例中输入 `Self-Deployed-1` 分组令牌。选 `deepseek-v4.1-flash` 或 `glm-5.3-flash`，先用一句虚构文本试问，再按千流使用日志里的实际输入、输出和缓存用量与[千流模型广场](https://www.plusapi.cn/pricing)里该型号的分组单价核对。
+
+For self-hosted LibreChat, the [sample configuration](librechat-qianliu.yaml) lets each user supply their own Qianliu key. The two model IDs use Chat Completions. Conversation titles and summaries are disabled in this preset. Compare the usage receipt from a short paid test with the row for your model and group in [Qianliu’s live price catalog](https://www.plusapi.cn/pricing).
