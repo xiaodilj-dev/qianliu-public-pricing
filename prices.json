@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-11-28T17:48:22.835Z",
+    "updated_at": "2026-11-30T11:54:57.620Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -61,7 +61,7 @@
         "cache_input_price": 0.00585,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。目录预告下架时间 2026-11-30T16:00:00.000Z。"
       },
       {
         "group_name": "Anti-Gemini-2",
@@ -94,7 +94,7 @@
         "cache_input_price": 0.00429,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。目录预告下架时间 2027-01-13T16:00:00.000Z。"
       },
       {
         "group_name": "Self-Deployed-2",
