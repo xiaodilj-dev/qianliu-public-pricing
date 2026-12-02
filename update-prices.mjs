@@ -5,19 +5,36 @@ const outputPath = new URL('./prices.json', import.meta.url);
 const routes = [
   ['Claude-Code-1', 'claude-fable-5-2'],
   ['Claude-Code-2', 'claude-fable-5-2'],
+  ['Kiro-Claude-1', 'claude-opus-5-5'],
+  ['Claude-Code-1', 'claude-opus-5-5'],
+  ['Kiro-Claude-1', 'claude-sonnet-5-5'],
   ['Claude-Code-1', 'claude-sonnet-5-5'],
   ['Azure-Claude-1', 'claude-sonnet-5-5'],
+  ['Codex-Gpt-1', 'gpt-6.2-astra'],
+  ['Codex-Gpt-2', 'gpt-6.2-astra'],
+  ['Codex-Gpt-1', 'gpt-6.2-sol'],
+  ['Codex-Gpt-2', 'gpt-6.2-sol'],
+  ['Anti-Gemini-2', 'gemini-4-neon'],
+  ['Anti-Gemini-2', 'gemini-4-carbon'],
   ['Anti-Gemini-2', 'gemini-2.5-flash'],
   ['Anti-Gemini-2', 'gemini-3.5-flash-lite'],
+  ['Aistudio-Gemini-3', 'gemini-3.5-flash-lite'],
   ['deepseek-1', 'deepseek-v4-pro-0813'],
   ['Azure-Gpt-1', 'gpt-4o-mini'],
+  ['Self-Deployed-1', 'deepseek-v4.1-flash'],
+  ['Self-Deployed-1', 'deepseek-v4-pro'],
   ['Self-Deployed-2', 'qwen4-max'],
+  ['Self-Deployed-1', 'kimi-k3.1-pro'],
+  ['Cli-Grok-1', 'grok-4.7'],
+  ['Self-Deployed-1', 'glm-5.3'],
+  ['Self-Deployed-1', 'glm-5.3-flash'],
 ];
 const knownTariffFields = new Set([
   'model_name', 'description', 'cover_image', 'show_image_upload', 'tags',
   'model_type', 'vendor_id', 'quota_type', 'model_ratio', 'model_price',
-  'owner_by', 'completion_ratio', 'cache_ratio', 'cache_creation_5m_ratio',
-  'cache_creation_1h_ratio', 'enable_groups', 'supported_endpoint_types',
+  'owner_by', 'completion_ratio', 'cache_ratio', 'cache_creation_ratio',
+  'cache_creation_5m_ratio', 'cache_creation_1h_ratio', 'cache_creation_12h_ratio',
+  'step_ratios', 'enable_groups', 'supported_endpoint_types',
   'sort_order', 'created_time', 'usage_count', 'translations',
 ]);
 
@@ -57,6 +74,19 @@ function buildRows(feed, now) {
     const base = 2 * amount(model.model_ratio, 'model_ratio') * amount(feed.group_ratio[group], 'group_ratio');
     if (!base || model.completion_ratio == null) throw Error('Missing standard prices for ' + name);
     const note = ['普通文本，每百万 token 计价。仅列经核对的模型与分组。'];
+    if (model.step_ratios != null && !Array.isArray(model.step_ratios)) {
+      throw Error('Review context pricing for ' + name);
+    }
+    if (model.step_ratios?.length) {
+      const first = model.step_ratios[0];
+      if (!Number.isSafeInteger(first?.step_size) || first.step_size <= 0 ||
+          first.completion_step_size !== -1 || first.prompt_step_ratio !== 1 ||
+          first.completion_step_ratio !== 1 || (model.cache_ratio != null && first.cache_step_ratio !== 1) ||
+          first.prompt_thinking_step_ratio !== 0 || first.completion_thinking_step_ratio !== 0) {
+        throw Error('Review first context tier for ' + name);
+      }
+      note.push(`单次请求输入不超过 ${first.step_size} token 时适用；超过该长度请按官网阶梯报价核算。`);
+    }
     for (const n of notices) note.push('目录预告下架时间 ' + n.effective_at + '。');
     rows.push({
       group_name: group, model_name: name, enabled: true,
