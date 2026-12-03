@@ -11,9 +11,11 @@
 | Veo 3.1 Fast / Standard | `Discounted-Gemini-2` 每个已计费的 8 秒任务 | Fast 12 次约 $1.29；Standard 12 次约 $1.7208 |
 | Seedance 2.5 Flash / Standard | `Seedance-2`，720p、无参考视频。用成功回执的 `usage.completion_tokens` 乘对应档位单价，再除以一百万 | 同为 108,000 个计费视频 token，Flash 约 $0.83538，Standard 约 $1.276992 |
 | MiniMax H3 | `Hailuo-2`，768P 纯文生视频。用回执的 `task.usage.output_seconds` 乘每输出秒单价 | 5 个计费输出秒约 $0.39 |
+| Muse Video | `Special-Muse-Video-1`，每个请求秒约 $0.0382。用请求的 `seconds` 核价 | 请求 4 秒约 $0.153。按接口文档，这一档交付 5 秒视频 |
+| Muse Image | `Special-Muse-1`，按已计费的图片生成或编辑请求数核价 | 1 次约 $0.00574 |
 | Seedream 5.5 | `doubao-image-2` 每张参考图单独计费，再按每张输出图的像素档位相加。省略尺寸时按 2K 档估算；拆层时底图和每层均计入输出 | 输入 2 张参考图、输出 3 张 1024 × 1024 图，约 $0.08398 |
 
-For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. `billing_unit` identifies whether to count billed eight-second requests, millions of billed video tokens, actual output seconds, or images. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
+For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. Muse Video bills the requested duration, MiniMax H3 bills output seconds, and Muse Image bills requests. Veo, Seedance and Seedream use the units shown above. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Four-second Muse pilot](https://www.plusapi.cn/news/focus/458) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
 
 **Gemini 同组换模预算。** 在 `prices.json` 里选择 `group_name` 为 `Anti-Gemini-2` 的行。按 2026 年 11 月 29 日的价目，一个月累计 1 亿个未缓存输入 token、1,000 万个计费输出 token，`gemini-2.5-flash` 约需 10.7289 额度美元，`gemini-3.5-flash-lite` 约需 10.7250。可先取同一条虚构业务样本比较返回结果，再按用量日志中的实际 token 数核价。若某行消失，请在模型广场复核该型号及分组是否仍在列。[换模样例与账单核对](https://www.plusapi.cn/news/focus/274)
 

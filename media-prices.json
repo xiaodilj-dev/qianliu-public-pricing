@@ -88,6 +88,32 @@
           "price_per_output_second": 0.078
         }
       ]
+    },
+    {
+      "model_name": "muse-video",
+      "group_name": "Special-Muse-Video-1",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=muse",
+      "billing_unit": "requested_second",
+      "price_per_requested_second": 0.0382,
+      "price_precision": "rounded as displayed in the price card",
+      "usage_field": "seconds",
+      "example": {
+        "requested_seconds": 4,
+        "documented_clip_seconds": 5,
+        "estimated_account_credits_usd": 0.153
+      },
+      "duration_reference": "https://docs.plusapi.cn/reference/v1/videos?leaf=c%3A1793756879519"
+    },
+    {
+      "model_name": "muse-image",
+      "group_name": "Special-Muse-1",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=muse",
+      "billing_unit": "request",
+      "price_per_request": 0.00574,
+      "price_precision": "rounded as displayed in the price card",
+      "endpoints": ["/v1/images/generations", "/v1/images/edits"]
     }
   ]
 }
