@@ -4,9 +4,16 @@
 
 当前收录 Claude、Gemini、DeepSeek、GPT 和 Qwen 的部分分组。视频秒数、视频 token、图片档位及长上下文等费用请在千流模型详情按实际规格核对。[千流模型广场](https://www.plusapi.cn/pricing)
 
-**影像 API 预算。** 2026 年 11 月 29 日人工核对的两条报价可从 [media-prices.json](media-prices.json) 下载。Veo 3.1 Fast 的 `Discounted-Gemini-2` 分组按 8 秒请求计费。12 次计费请求预计用 1.29 美元额度，即使只剪用其中几秒，也要按计费请求数核算。Seedream 5.5 的 `doubao-image-2` 分组按输入张数和每张输出的像素档位计费。一项任务若输入 2 张图、输出 3 张 1024 × 1024 图，按展示价预计用 0.08398 美元额度。省略尺寸时按 2K 档估算。两条记录各有模型卡链接，采购前可重新核对分组和单价。
+**影像 API 预算。** 媒体价目按型号、分组及实际计费单位分列。顶层 `observed_on` 是最近一次采价日期，每个型号各有采价日和模型卡链接。只在分辨率、输入方式及其他条件相符时使用该档。其他组合请查模型卡。[下载媒体价目](media-prices.json)
 
-For media estimates, read `observed_on` and the selected group’s `source` in [the media price file](media-prices.json). Multiply billed eight-second Veo requests by `price_per_request`. For Seedream, multiply input count by `price_per_input_image`, then add the applicable tier price for each output. Layer splitting counts the base image and each layer as outputs. These manually checked figures are in prepaid USD credits.
+| 型号 | 用哪项回执估价 | 对账示例（额度美元） |
+| --- | --- | --- |
+| Veo 3.1 Fast / Standard | `Discounted-Gemini-2` 每个已计费的 8 秒任务 | Fast 12 次约 $1.29；Standard 12 次约 $1.7208 |
+| Seedance 2.5 Flash / Standard | `Seedance-2`，720p、无参考视频。用成功回执的 `usage.completion_tokens` 乘对应档位单价，再除以一百万 | 同为 108,000 个计费视频 token，Flash 约 $0.83538，Standard 约 $1.276992 |
+| MiniMax H3 | `Hailuo-2`，768P 纯文生视频。用回执的 `task.usage.output_seconds` 乘每输出秒单价 | 5 个计费输出秒约 $0.39 |
+| Seedream 5.5 | `doubao-image-2` 每张参考图单独计费，再按每张输出图的像素档位相加。省略尺寸时按 2K 档估算；拆层时底图和每层均计入输出 | 输入 2 张参考图、输出 3 张 1024 × 1024 图，约 $0.08398 |
+
+For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. `billing_unit` identifies whether to count billed eight-second requests, millions of billed video tokens, actual output seconds, or images. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
 
 **Gemini 同组换模预算。** 在 `prices.json` 里选择 `group_name` 为 `Anti-Gemini-2` 的行。按 2026 年 11 月 29 日的价目，一个月累计 1 亿个未缓存输入 token、1,000 万个计费输出 token，`gemini-2.5-flash` 约需 10.7289 额度美元，`gemini-3.5-flash-lite` 约需 10.7250。可先取同一条虚构业务样本比较返回结果，再按用量日志中的实际 token 数核价。若某行消失，请在模型广场复核该型号及分组是否仍在列。[换模样例与账单核对](https://www.plusapi.cn/news/focus/274)
 

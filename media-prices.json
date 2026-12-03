@@ -1,7 +1,7 @@
 {
   "provider": "Qianliu API",
   "provider_type": "reseller",
-  "observed_on": "2026-11-29",
+  "observed_on": "2026-12-04",
   "timezone": "Asia/Shanghai",
   "currency": "USD",
   "price_basis": "published prices in prepaid account credits",
@@ -9,6 +9,7 @@
     {
       "model_name": "veo_3_1-fast",
       "group_name": "Discounted-Gemini-2",
+      "observed_on": "2026-12-04",
       "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1-fast",
       "billing_unit": "request",
       "clip_seconds": 8,
@@ -17,6 +18,7 @@
     {
       "model_name": "doubao-seedream-5-5-261028",
       "group_name": "doubao-image-2",
+      "observed_on": "2026-11-29",
       "source": "https://www.plusapi.cn/pricing?keyword=doubao-seedream-5-5-261028",
       "billing_unit": "image",
       "output_tiers": [
@@ -35,6 +37,57 @@
       "default_output_tier_when_size_omitted": "2K",
       "price_per_input_image": 0.00884,
       "layer_billing": "Count the base image and each output layer separately."
+    },
+    {
+      "model_name": "veo_3_1",
+      "group_name": "Discounted-Gemini-2",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1",
+      "billing_unit": "request",
+      "clip_seconds": 8,
+      "price_per_request": 0.1434
+    },
+    {
+      "model_name": "doubao-seedance-2-5-flash-261115",
+      "group_name": "Seedance-2",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=doubao-seedance-2-5-flash-261115",
+      "billing_unit": "million_billed_video_tokens",
+      "output_tiers": [
+        {
+          "resolution": "720p",
+          "reference_video": false,
+          "price_per_million_billed_video_tokens": 7.735
+        }
+      ]
+    },
+    {
+      "model_name": "doubao-seedance-2-5-260628",
+      "group_name": "Seedance-2",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=doubao-seedance-2-5-260628",
+      "billing_unit": "million_billed_video_tokens",
+      "output_tiers": [
+        {
+          "resolution": "720p",
+          "reference_video": false,
+          "price_per_million_billed_video_tokens": 11.824
+        }
+      ]
+    },
+    {
+      "model_name": "MiniMax-H3",
+      "group_name": "Hailuo-2",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=MiniMax-H3",
+      "billing_unit": "output_second",
+      "output_tiers": [
+        {
+          "resolution": "768P",
+          "input_type": "text_only",
+          "price_per_output_second": 0.078
+        }
+      ]
     }
   ]
 }
