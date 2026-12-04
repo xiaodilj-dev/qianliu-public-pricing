@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-12-03T16:42:20.701Z",
+    "updated_at": "2026-12-04T13:43:12.165Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -183,17 +183,6 @@
         "cache_create_price": null,
         "cache_create_price_1h": null,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
-      },
-      {
-        "group_name": "Azure-Gpt-1",
-        "model_name": "gpt-4o-mini",
-        "enabled": true,
-        "input_price": 0.00858,
-        "output_price": 0.03432,
-        "cache_input_price": 0.00429,
-        "cache_create_price": null,
-        "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。目录预告下架时间 2027-01-13T16:00:00.000Z。"
       },
       {
         "group_name": "Self-Deployed-1",
