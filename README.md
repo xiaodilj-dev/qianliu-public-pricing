@@ -17,7 +17,11 @@
 
 For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. Muse Video bills the requested duration, MiniMax H3 bills output seconds, and Muse Image bills requests. Veo, Seedance and Seedream use the units shown above. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Four-second Muse pilot](https://www.plusapi.cn/news/focus/458) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
 
-**Gemini 同组换模预算。** 在 `prices.json` 里选择 `group_name` 为 `Anti-Gemini-2` 的行。按 2026 年 11 月 29 日的价目，一个月累计 1 亿个未缓存输入 token、1,000 万个计费输出 token，`gemini-2.5-flash` 约需 10.7289 额度美元，`gemini-3.5-flash-lite` 约需 10.7250。可先取同一条虚构业务样本比较返回结果，再按用量日志中的实际 token 数核价。若某行消失，请在模型广场复核该型号及分组是否仍在列。[换模样例与账单核对](https://www.plusapi.cn/news/focus/274)
+**Gemini 2.5 Flash 迁移。** 如果任务还在向 `gemini-2.5-flash` 重试，请先暂停队列，在客户端把 `model` 改为 `gemini-3.5-flash-lite`。用同一枚令牌请求 `GET /v1/models` 确认新型号可见，再用一条有标准答案的脱敏样本核对结果和实际扣费。
+
+在 [prices.json](prices.json) 中同时筛选新型号和令牌的 `group_name`。按 2026 年 12 月 4 日的价目，1,000 次请求，每次含 2,000 个未缓存输入 token、300 个计费输出 token，假设无重试，`Anti-Gemini-2` 约需 0.263 额度美元，`Aistudio-Gemini-3` 约需 0.774。两组须分别估算。缓存、重试和实际输出长度都会改变账单。[分组价卡](https://www.plusapi.cn/pricing?keyword=gemini-3.5-flash-lite) · [客户端换模和故障排查](https://www.plusapi.cn/news/focus/351)
+
+If an existing worker still requests `gemini-2.5-flash`, pause retries and update its configured model ID. Check that `gemini-3.5-flash-lite` appears in the model list for the same token before restarting the queue. Run one known-answer task and check its usage log first.
 
 For a Sonnet 4.5 migration, filter by `model_name=claude-sonnet-5-5` and your token’s `group_name`. For example, a request with 10,000 uncached input tokens and 2,000 output tokens would use about **0.00918 USD in prepaid credits** on `Claude-Code-1` or **0.02294** on `Azure-Claude-1` at the November 28, 2026 rates. Cache reads and writes have their own prices. Use the current JSON row to recalculate before moving a workload. [Sonnet 5.5 group prices](https://www.plusapi.cn/pricing?keyword=claude-sonnet-5-5) · [Migration and billing example](https://www.plusapi.cn/news/focus/225)
 
