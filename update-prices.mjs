@@ -20,7 +20,7 @@ const routes = [
   ['Anti-Gemini-2', 'gemini-3.5-flash-lite'],
   ['Aistudio-Gemini-3', 'gemini-3.5-flash-lite'],
   ['deepseek-1', 'deepseek-v4-pro-0813'],
-  ['Azure-Gpt-1', 'gpt-4o-mini'],
+  ['Azure-Gpt-1', 'gpt-4o-mini-2024-07-18'],
   ['Self-Deployed-1', 'deepseek-v4.1-flash'],
   ['Self-Deployed-1', 'deepseek-v4-pro'],
   ['Self-Deployed-2', 'qwen4-max'],
