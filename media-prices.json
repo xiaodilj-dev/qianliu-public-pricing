@@ -1,7 +1,7 @@
 {
   "provider": "Qianliu API",
   "provider_type": "reseller",
-  "observed_on": "2026-12-07",
+  "observed_on": "2026-12-08",
   "timezone": "Asia/Shanghai",
   "currency": "USD",
   "price_basis": "published prices in prepaid account credits",
@@ -107,6 +107,60 @@
       "billing_unit": "ten_thousand_billed_characters",
       "price_per_10000_billed_characters": 0.5353,
       "scope": "Speech synthesis using a preset voice. Use billed characters from the receipt."
+    },
+    {
+      "model_name": "viduq3-turbo",
+      "group_name": "Vidu-1",
+      "observed_on": "2026-12-08",
+      "source": "https://www.plusapi.cn/pricing?keyword=viduq3-turbo",
+      "billing_unit": "second",
+      "scope": "Base generation price for first-and-last-frame video only. Match the token group and resolution. Confirm the actual debit and any refund in the usage log.",
+      "endpoint_docs": "https://docs.plusapi.cn/reference/vidu/ent/v2/start-end2video?leaf=407937113",
+      "min_seconds": 1,
+      "max_seconds": 16,
+      "default_seconds": 5,
+      "default_resolution": "720p",
+      "output_tiers": [
+        {
+          "resolution": "540p",
+          "price_per_second": 0.0287
+        },
+        {
+          "resolution": "720p",
+          "price_per_second": 0.043
+        },
+        {
+          "resolution": "1080p",
+          "price_per_second": 0.0574
+        }
+      ]
+    },
+    {
+      "model_name": "viduq3-turbo",
+      "group_name": "Vidu-2",
+      "observed_on": "2026-12-08",
+      "source": "https://www.plusapi.cn/pricing?keyword=viduq3-turbo",
+      "billing_unit": "second",
+      "scope": "Base generation price for first-and-last-frame video only. Match the token group and resolution. Confirm the actual debit and any refund in the usage log.",
+      "endpoint_docs": "https://docs.plusapi.cn/reference/vidu/ent/v2/start-end2video?leaf=407937113",
+      "min_seconds": 1,
+      "max_seconds": 16,
+      "default_seconds": 5,
+      "default_resolution": "720p",
+      "output_tiers": [
+        {
+          "resolution": "540p",
+          "price_per_second": 0.0382
+        },
+        {
+          "resolution": "720p",
+          "price_per_second": 0.0574
+        },
+        {
+          "resolution": "1080p",
+          "price_per_second": 0.0765
+        }
+      ]
     }
   ],
   "historical_models": [
