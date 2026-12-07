@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rename, rm } from 'node:fs/promises';
 
 const sourceUrl = 'https://www.plusapi.cn/api/pricing_new';
 const outputPath = new URL('./prices.json', import.meta.url);
@@ -97,6 +97,7 @@ function buildRows(feed, now) {
       note: note.join(''),
     });
   }
+  if (!rows.length) throw Error('No verified routes in upstream feed. Review catalog before replacing the published snapshot.');
   return rows;
 }
 
@@ -129,4 +130,10 @@ if (previous?.data?.updated_at) {
   const sameDate = { ...result, data: { ...result.data, updated_at: previous.data.updated_at } };
   if (JSON.stringify(sameDate) === JSON.stringify(previous)) process.exit(0);
 }
-await writeFile(outputPath, JSON.stringify(result, null, 2) + '\n');
+const temp = new URL('./prices.' + process.pid + '.tmp', outputPath);
+try {
+  await writeFile(temp, JSON.stringify(result, null, 2) + '\n', {flag: 'wx'});
+  await rename(temp, outputPath);
+} finally {
+  await rm(temp, {force: true});
+}
