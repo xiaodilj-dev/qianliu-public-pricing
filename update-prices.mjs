@@ -38,7 +38,7 @@ const knownTariffFields = new Set([
   'model_type', 'vendor_id', 'quota_type', 'model_ratio', 'model_price',
   'owner_by', 'completion_ratio', 'cache_ratio', 'cache_creation_ratio',
   'cache_creation_5m_ratio', 'cache_creation_1h_ratio', 'cache_creation_12h_ratio',
-  'step_ratios', 'enable_groups', 'supported_endpoint_types',
+  'step_ratios', 'enable_groups', 'supported_endpoint_types', 'audio_ratio',
   'sort_order', 'created_time', 'usage_count', 'translations',
 ]);
 
@@ -78,6 +78,10 @@ function buildRows(feed, now) {
     const base = 2 * amount(model.model_ratio, 'model_ratio') * amount(feed.group_ratio[group], 'group_ratio');
     if (!base || model.completion_ratio == null) throw Error('Missing standard prices for ' + name);
     const note = ['普通文本，每百万 token 计价。仅列经核对的模型与分组。'];
+    if (model.audio_ratio != null) {
+      amount(model.audio_ratio, 'audio_ratio');
+      note.push('该模型另列音频倍率，本行仅适用于文本，不含音频输入费用。');
+    }
     if (model.step_ratios != null && !Array.isArray(model.step_ratios)) {
       throw Error('Review context pricing for ' + name);
     }
