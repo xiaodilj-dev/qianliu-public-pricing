@@ -50,7 +50,7 @@
     {
       "model_name": "MiniMax-H3",
       "group_name": "Hailuo-2",
-      "observed_on": "2026-12-04",
+      "observed_on": "2026-12-08",
       "source": "https://www.plusapi.cn/pricing?keyword=MiniMax-H3",
       "billing_unit": "output_second",
       "output_tiers": [
@@ -58,6 +58,30 @@
           "resolution": "768P",
           "input_type": "text_only",
           "price_per_output_second": 0.078
+        },
+        {
+          "resolution": "2K",
+          "input_type": "text_only",
+          "price_per_output_second": 0.1268
+        }
+      ]
+    },
+    {
+      "model_name": "MiniMax-H3",
+      "group_name": "Audio&Video-1",
+      "observed_on": "2026-12-08",
+      "source": "https://www.plusapi.cn/pricing?keyword=MiniMax-H3",
+      "billing_unit": "output_second",
+      "output_tiers": [
+        {
+          "resolution": "768P",
+          "input_type": "text_only",
+          "price_per_output_second": 0.0572
+        },
+        {
+          "resolution": "2K",
+          "input_type": "text_only",
+          "price_per_output_second": 0.093
         }
       ]
     },
