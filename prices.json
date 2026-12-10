@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-12-07T17:48:40.952Z",
+    "updated_at": "2026-12-10T16:59:42.700Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -158,28 +158,6 @@
         "input_price": 0.1720602,
         "output_price": 1.433834999999,
         "cache_input_price": 0.01720602,
-        "cache_create_price": null,
-        "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
-      },
-      {
-        "group_name": "Doubao-2",
-        "model_name": "doubao-seed-2-0-lite-260428",
-        "enabled": true,
-        "input_price": 0.08775,
-        "output_price": 0.53625,
-        "cache_input_price": 0.01755,
-        "cache_create_price": null,
-        "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。该模型另列音频倍率，本行仅适用于文本，不含音频输入费用。单次请求输入不超过 32000 token 时适用；超过该长度请按官网阶梯报价核算。"
-      },
-      {
-        "group_name": "Doubao-2",
-        "model_name": "doubao-seed-2-1-pro-260915",
-        "enabled": true,
-        "input_price": 0.8775,
-        "output_price": 4.3875,
-        "cache_input_price": 0.1755,
         "cache_create_price": null,
         "cache_create_price_1h": null,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
