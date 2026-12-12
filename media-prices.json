@@ -1,51 +1,40 @@
 {
   "provider": "Qianliu API",
   "provider_type": "reseller",
-  "observed_on": "2026-12-10",
+  "observed_on": "2026-12-12",
   "timezone": "Asia/Shanghai",
   "currency": "USD",
   "price_basis": "published prices in prepaid account credits",
   "models": [
     {
-      "model_name": "veo_3_1-fast",
-      "group_name": "Discounted-Gemini-2",
-      "observed_on": "2026-12-04",
-      "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1-fast",
-      "billing_unit": "request",
-      "clip_seconds": 8,
-      "price_per_request": 0.1075
-    },
-    {
       "model_name": "doubao-seedream-5-5-261028",
-      "group_name": "doubao-image-2",
-      "observed_on": "2026-11-29",
+      "group_name": "Volcengine-image-2",
+      "observed_on": "2026-12-12",
       "source": "https://www.plusapi.cn/pricing?keyword=doubao-seedream-5-5-261028",
       "billing_unit": "image",
       "output_tiers": [
         {
           "label": "1K / 1.5K",
           "max_pixels_inclusive": 2601123,
-          "price_per_output_image": 0.0221
+          "price_per_output_image": 0.0204
         },
         {
           "label": "2K",
           "min_pixels_inclusive": 2601124,
           "max_pixels_inclusive": 4624220,
-          "price_per_output_image": 0.0387
+          "price_per_output_image": 0.0357
+        },
+        {
+          "label": "4K",
+          "min_pixels_inclusive": 4624221,
+          "max_pixels_inclusive": 8294400,
+          "price_per_output_image": 0.0806
         }
       ],
       "default_output_tier_when_size_omitted": "2K",
-      "price_per_input_image": 0.00884,
-      "layer_billing": "Count the base image and each output layer separately."
-    },
-    {
-      "model_name": "veo_3_1",
-      "group_name": "Discounted-Gemini-2",
-      "observed_on": "2026-12-04",
-      "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1",
-      "billing_unit": "request",
-      "clip_seconds": 8,
-      "price_per_request": 0.1434
+      "price_per_input_image": 0.00816,
+      "layer_billing": "Count the base image and each output layer separately.",
+      "size_note": "Specify the actual dimensions in pixels for the 4K tier. Do not pass the literal string 4K."
     },
     {
       "model_name": "MiniMax-H3",
@@ -221,6 +210,30 @@
       "available_for_new_pilots": false,
       "withdrawn_on": "2026-12-07",
       "billing_notice": "https://www.plusapi.cn/news/focus/238"
+    },
+    {
+      "model_name": "veo_3_1-fast",
+      "group_name": "Discounted-Gemini-2",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1-fast",
+      "billing_unit": "request",
+      "clip_seconds": 8,
+      "price_per_request": 0.1075,
+      "available_for_new_pilots": false,
+      "withdrawn_on": "2026-12-12",
+      "billing_notice": "Historical reconciliation only. The December 12 catalog check could not confirm the earlier route. Confirm availability before a new order."
+    },
+    {
+      "model_name": "veo_3_1",
+      "group_name": "Discounted-Gemini-2",
+      "observed_on": "2026-12-04",
+      "source": "https://www.plusapi.cn/pricing?keyword=veo_3_1",
+      "billing_unit": "request",
+      "clip_seconds": 8,
+      "price_per_request": 0.1434,
+      "available_for_new_pilots": false,
+      "withdrawn_on": "2026-12-12",
+      "billing_notice": "Historical reconciliation only. The December 12 catalog check could not confirm the earlier route. Confirm availability before a new order."
     }
   ]
 }

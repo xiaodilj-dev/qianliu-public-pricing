@@ -8,19 +8,19 @@
 
 | 型号 | 用哪项回执估价 | 对账示例（额度美元） |
 | --- | --- | --- |
-| Veo 3.1 Fast / Standard | `Discounted-Gemini-2` 每个已计费的 8 秒任务 | Fast 12 次约 $1.29；Standard 12 次约 $1.7208 |
+| Veo 3.1 Fast / Standard | 12 月 12 日暂未核到原分组，旧价移至 `historical_models` | 暂缓新试拍，请勿照旧价充值 |
 | MiniMax Speech 2.8 Turbo / HD | `Hailuo-1`，预置音色合成。用账单中的计费字符数除以一万，再乘档位单价 | 一万计费字符，Turbo $0.3059，HD $0.5353。[同稿试音与对账](https://www.plusapi.cn/news/focus/314) |
 | Vidu Q3 Turbo 首尾帧 | 按令牌的 `Vidu-1` 或 `Vidu-2` 分组、清晰度和秒数核价。两组共六档，[试拍与查账](https://www.plusapi.cn/news/focus/305) | 720p 五秒基础生成费分别为 $0.215 和 $0.287。每个已计费镜头均计入成本 |
 | MiniMax H3 | `Hailuo-2`，768P 纯文生视频。用回执的 `task.usage.output_seconds` 乘每输出秒单价 | 5 个计费输出秒约 $0.39 |
 | Muse Video | `Special-Muse-Video-1`，每个请求秒约 $0.0382。用请求的 `seconds` 核价 | 请求 4 秒约 $0.153。按接口文档，这一档交付 5 秒视频 |
 | Muse Image | `Special-Muse-1`，按已计费的图片生成或编辑请求数核价 | 1 次约 $0.00574 |
-| Seedream 5.5 | `doubao-image-2` 每张参考图单独计费，再按每张输出图的像素档位相加。省略尺寸时按 2K 档估算；拆层时底图和每层均计入输出 | 输入 2 张参考图、输出 3 张 1024 × 1024 图，约 $0.08398 |
+| Seedream 5.5 | `Volcengine-image-2` 每张参考图单独计费，再按每张输出图的像素档位相加。省略尺寸时按 2K 档估算；拆层时底图和每层均计入输出 | 输入 2 张参考图、输出 3 张 1024 × 1024 图，约 $0.07752 |
 
 Seedance 2.5 已暂停新试单与报价。已有任务仍可按原编号核账，旧价仅保存在 `historical_models`。[历史任务说明](https://www.plusapi.cn/news/focus/238)
 
 For Vidu Q3 Turbo first/last-frame clips, match `viduq3-turbo`, the token group and the resolution before multiplying by seconds. At 720p, a five-second clip is $0.215 in prepaid credits on `Vidu-1` or $0.287 on `Vidu-2`. Verify the final debit on the task receipt.
 
-For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. Muse Video bills the requested duration, MiniMax H3 bills output seconds, and Muse Image bills requests. Veo and Seedream use the units shown above. MiniMax speech synthesis bills characters. Seedance entries in `historical_models` are for past receipts only. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Four-second Muse pilot](https://www.plusapi.cn/news/focus/458) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
+For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. Muse Video bills the requested duration, MiniMax H3 bills output seconds, and Muse Image bills requests. Seedream uses the units shown above. Both Veo 3.1 rates are historical pending route verification. MiniMax speech synthesis bills characters. Veo and Seedance entries in `historical_models` are for past receipts only. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Four-second Muse pilot](https://www.plusapi.cn/news/focus/458) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
 
 **Gemini 2.5 Flash 迁移。** 如果任务还在向 `gemini-2.5-flash` 重试，请先暂停队列，在客户端把 `model` 改为 `gemini-3.5-flash-lite`。用同一枚令牌请求 `GET /v1/models` 确认新型号可见，再用一条有标准答案的脱敏样本核对结果和实际扣费。
 
