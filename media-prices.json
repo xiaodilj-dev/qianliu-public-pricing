@@ -39,64 +39,64 @@
     {
       "model_name": "MiniMax-H3",
       "group_name": "Hailuo-2",
-      "observed_on": "2026-12-10",
+      "observed_on": "2026-12-12",
       "source": "https://www.plusapi.cn/pricing?keyword=MiniMax-H3",
       "billing_unit": "output_second",
       "output_tiers": [
         {
           "resolution": "768P",
           "input_type": "text_only",
-          "price_per_output_second": 0.078
+          "price_per_output_second": 0.072
         },
         {
           "resolution": "2K",
           "input_type": "text_only",
-          "price_per_output_second": 0.1268
+          "price_per_output_second": 0.117
         }
       ]
     },
     {
       "model_name": "MiniMax-H3",
       "group_name": "Audio&Video-1",
-      "observed_on": "2026-12-10",
+      "observed_on": "2026-12-12",
       "source": "https://www.plusapi.cn/pricing?keyword=MiniMax-H3",
       "billing_unit": "output_second",
       "output_tiers": [
         {
           "resolution": "768P",
           "input_type": "text_only",
-          "price_per_output_second": 0.0728
+          "price_per_output_second": 0.0672
         },
         {
           "resolution": "2K",
           "input_type": "text_only",
-          "price_per_output_second": 0.1183
+          "price_per_output_second": 0.1092
         }
       ]
     },
     {
       "model_name": "muse-video",
       "group_name": "Special-Muse-Video-1",
-      "observed_on": "2026-12-04",
+      "observed_on": "2026-12-12",
       "source": "https://www.plusapi.cn/pricing?keyword=muse",
       "billing_unit": "requested_second",
-      "price_per_requested_second": 0.0382,
+      "price_per_requested_second": 0.0353,
       "price_precision": "rounded as displayed in the price card",
       "usage_field": "seconds",
       "example": {
         "requested_seconds": 4,
         "documented_clip_seconds": 5,
-        "estimated_account_credits_usd": 0.153
+        "estimated_account_credits_usd": 0.1412
       },
       "duration_reference": "https://docs.plusapi.cn/reference/v1/videos?leaf=c%3A1793756879519"
     },
     {
       "model_name": "muse-image",
       "group_name": "Special-Muse-1",
-      "observed_on": "2026-12-04",
+      "observed_on": "2026-12-12",
       "source": "https://www.plusapi.cn/pricing?keyword=muse",
       "billing_unit": "request",
-      "price_per_request": 0.00574,
+      "price_per_request": 0.00529,
       "price_precision": "rounded as displayed in the price card",
       "endpoints": [
         "/v1/images/generations",

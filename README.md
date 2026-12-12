@@ -11,9 +11,9 @@
 | Veo 3.1 Fast / Standard | 12 月 12 日暂未核到原分组，旧价移至 `historical_models` | 暂缓新试拍，请勿照旧价充值 |
 | MiniMax Speech 2.8 Turbo / HD | `Hailuo-1`，预置音色合成。用账单中的计费字符数除以一万，再乘档位单价 | 一万计费字符，Turbo $0.3059，HD $0.5353。[同稿试音与对账](https://www.plusapi.cn/news/focus/314) |
 | Vidu Q3 Turbo 首尾帧 | 按令牌的 `Vidu-1` 或 `Vidu-2` 分组、清晰度和秒数核价。两组共六档，[试拍与查账](https://www.plusapi.cn/news/focus/305) | 720p 五秒基础生成费分别为 $0.215 和 $0.287。每个已计费镜头均计入成本 |
-| MiniMax H3 | `Hailuo-2`，768P 纯文生视频。用回执的 `task.usage.output_seconds` 乘每输出秒单价 | 5 个计费输出秒约 $0.39 |
-| Muse Video | `Special-Muse-Video-1`，每个请求秒约 $0.0382。用请求的 `seconds` 核价 | 请求 4 秒约 $0.153。按接口文档，这一档交付 5 秒视频 |
-| Muse Image | `Special-Muse-1`，按已计费的图片生成或编辑请求数核价 | 1 次约 $0.00574 |
+| MiniMax H3 | 768P 纯文生视频。用回执的 `task.usage.output_seconds` 乘对应分组每输出秒单价 | 5 个计费输出秒，`Audio&Video-1` 约 $0.336，`Hailuo-2` 约 $0.36。2K 为 $0.546 和 $0.585 |
+| Muse Video | `Special-Muse-Video-1`，每个请求秒约 $0.0353。用请求的 `seconds` 核价 | 请求 4 秒约 $0.1412。按接口文档，这一档交付 5 秒视频 |
+| Muse Image | `Special-Muse-1`，按已计费的图片生成或编辑请求数核价 | 1 次约 $0.00529 |
 | Seedream 5.5 | `Volcengine-image-2` 每张参考图单独计费，再按每张输出图的像素档位相加。省略尺寸时按 2K 档估算；拆层时底图和每层均计入输出 | 输入 2 张参考图、输出 3 张 1024 × 1024 图，约 $0.07752 |
 
 Seedance 2.5 已暂停新试单与报价。已有任务仍可按原编号核账，旧价仅保存在 `historical_models`。[历史任务说明](https://www.plusapi.cn/news/focus/238)
