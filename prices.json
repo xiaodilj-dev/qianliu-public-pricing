@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-12-11T18:24:52.370Z",
+    "updated_at": "2026-12-16T22:15:01.310Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -166,9 +166,9 @@
         "group_name": "Vertex-Gemini-2",
         "model_name": "gemini-3.5-flash",
         "enabled": true,
-        "input_price": 0.54,
-        "output_price": 3.24,
-        "cache_input_price": 0.054,
+        "input_price": 1.08,
+        "output_price": 6.48,
+        "cache_input_price": 0.108,
         "cache_create_price": null,
         "cache_create_price_1h": null,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
