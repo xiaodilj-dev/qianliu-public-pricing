@@ -1,11 +1,30 @@
 {
   "provider": "Qianliu API",
   "provider_type": "reseller",
-  "observed_on": "2026-12-12",
+  "observed_on": "2026-12-28",
   "timezone": "Asia/Shanghai",
   "currency": "USD",
   "price_basis": "published prices in prepaid account credits",
   "models": [
+    {
+      "model_name": "gemini-nano-banana-2.1",
+      "group_name": "Discounted-Banana-1",
+      "observed_on": "2026-12-28",
+      "source": "https://www.plusapi.cn/pricing?keyword=banana",
+      "endpoint": "/v1/chat/completions",
+      "billing_unit": "request",
+      "output_tiers": [
+        { "resolution": "1K", "price_per_request": 0.0114 },
+        { "resolution": "2K", "price_per_request": 0.0171 },
+        { "resolution": "4K", "price_per_request": 0.0385 }
+      ],
+      "example": {
+        "resolution": "1K",
+        "billed_requests": 29,
+        "estimated_account_credits_usd": 0.3306
+      },
+      "note": "One image per request. Count billed retries. An HTTP 200 alone does not establish delivery or billing. Check the debit and any reversal."
+    },
     {
       "model_name": "doubao-seedream-5-5-261028",
       "group_name": "Volcengine-image-2",

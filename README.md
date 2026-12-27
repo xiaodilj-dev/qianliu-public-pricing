@@ -8,6 +8,7 @@
 
 | 型号 | 用哪项回执估价 | 对账示例（额度美元） |
 | --- | --- | --- |
+| [Nano Banana 2.1](https://www.plusapi.cn/pricing?keyword=banana) | `gemini-nano-banana-2.1`，`Discounted-Banana-1`，每次请求一张，1K / 2K / 4K 每计费次约 $0.0114 / $0.0171 / $0.0385 | 1K 先做 1 次，再分 4、8、16 次三批。若 29 次均计费，约 $0.3306。无图或超时先按请求编号核账 |
 | Veo 3.1 Fast / Standard | 12 月 12 日暂未核到原分组，旧价移至 `historical_models` | 暂缓新试拍，请勿照旧价充值 |
 | MiniMax Speech 2.8 Turbo / HD | `Hailuo-1`，预置音色合成。用账单中的计费字符数除以一万，再乘档位单价 | 一万计费字符，Turbo $0.3059，HD $0.5353。[同稿试音与对账](https://www.plusapi.cn/news/focus/314) |
 | Vidu Q3 Turbo 首尾帧 | 按令牌的 `Vidu-1` 或 `Vidu-2` 分组、清晰度和秒数核价。两组共六档，[试拍与查账](https://www.plusapi.cn/news/focus/305) | 720p 五秒基础生成费分别为 $0.215 和 $0.287。每个已计费镜头均计入成本 |
@@ -17,6 +18,8 @@
 | Seedream 5.5 | `Volcengine-image-2` 每张参考图单独计费，再按每张输出图的像素档位相加。省略尺寸时按 2K 档估算；拆层时底图和每层均计入输出 | 输入 2 张参考图、输出 3 张 1024 × 1024 图，约 $0.07752 |
 
 Seedance 2.5 已暂停新试单与报价。已有任务仍可按原编号核账，旧价仅保存在 `historical_models`。[历史任务说明](https://www.plusapi.cn/news/focus/238)
+
+**Nano Banana 2.1 pilot.** Pin `Discounted-Banana-1` and use `gemini-nano-banana-2.1` on `POST /v1/chat/completions`. Start with one 1K image. If the image and debit match, try separate batches of 4, 8 and 16 within your rate limit. At the public rate, 29 billed requests cost about $0.3306 in account credits. This estimate does not guarantee concurrency or cap spending. Disable automatic retries. Stop on a missing image or timeout and reconcile the request ID, image count, debit and any reversal before continuing. A 200 response alone does not settle the charge. [Check current rates](https://www.plusapi.cn/pricing?keyword=banana)
 
 For Vidu Q3 Turbo first/last-frame clips, match `viduq3-turbo`, the token group and the resolution before multiplying by seconds. At 720p, a five-second clip is $0.215 in prepaid credits on `Vidu-1` or $0.287 on `Vidu-2`. Verify the final debit on the task receipt.
 
