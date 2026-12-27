@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-12-16T22:15:01.310Z",
+    "updated_at": "2026-12-27T02:12:33.792Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -39,7 +39,7 @@
         "cache_input_price": 0.0211776,
         "cache_create_price": 0.52944,
         "cache_create_price_1h": 0.847104,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
       },
       {
         "group_name": "Claude-Code-1",
@@ -50,7 +50,7 @@
         "cache_input_price": 0.0423528,
         "cache_create_price": 1.05882,
         "cache_create_price_1h": 1.694112,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
       },
       {
         "group_name": "Kiro-Claude-1",
@@ -61,7 +61,7 @@
         "cache_input_price": 0.0105888,
         "cache_create_price": 0.26472,
         "cache_create_price_1h": 0.423552,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
       },
       {
         "group_name": "Claude-Code-1",
@@ -72,7 +72,29 @@
         "cache_input_price": 0.0211764,
         "cache_create_price": 0.52941,
         "cache_create_price_1h": 0.847056,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
+      },
+      {
+        "group_name": "Codex-Gpt-1",
+        "model_name": "gpt-6.3-astra",
+        "enabled": true,
+        "input_price": 0.352992,
+        "output_price": 1.76496,
+        "cache_input_price": 0.0176496,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。该模型另列音频倍率，本行仅适用于文本，不含音频输入费用。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
+      },
+      {
+        "group_name": "Codex-Gpt-2",
+        "model_name": "gpt-6.3-astra",
+        "enabled": true,
+        "input_price": 0.564768,
+        "output_price": 2.82384,
+        "cache_input_price": 0.0282384,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。该模型另列音频倍率，本行仅适用于文本，不含音频输入费用。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
       },
       {
         "group_name": "Codex-Gpt-1",
@@ -83,7 +105,7 @@
         "cache_input_price": 0.0176496,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
       },
       {
         "group_name": "Codex-Gpt-2",
@@ -94,7 +116,7 @@
         "cache_input_price": 0.0282384,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
       },
       {
         "group_name": "Codex-Gpt-1",
@@ -105,7 +127,7 @@
         "cache_input_price": 0.0044124,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
       },
       {
         "group_name": "Codex-Gpt-2",
@@ -116,7 +138,18 @@
         "cache_input_price": 0.0070596,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。单次请求输入不超过 272000 token 时适用；超过该长度请按官网阶梯报价核算。"
+      },
+      {
+        "group_name": "Discounted-Gemini-2",
+        "model_name": "gemini-4-neon",
+        "enabled": true,
+        "input_price": 0.516996,
+        "output_price": 2.58498,
+        "cache_input_price": 0.0258498,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。该分组曾观测到额外输入 token，预算请按实际用量日志核对。"
       },
       {
         "group_name": "Anti-Gemini-2",
@@ -127,7 +160,18 @@
         "cache_input_price": 0.027,
         "cache_create_price": null,
         "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
+      },
+      {
+        "group_name": "Discounted-Gemini-2",
+        "model_name": "gemini-4-carbon",
+        "enabled": true,
+        "input_price": 0.689328,
+        "output_price": 3.44664,
+        "cache_input_price": 0.0344664,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。该分组曾观测到额外输入 token，预算请按实际用量日志核对。"
       },
       {
         "group_name": "Anti-Gemini-2",
@@ -136,6 +180,50 @@
         "input_price": 0.72,
         "output_price": 3.6,
         "cache_input_price": 0.036,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
+      },
+      {
+        "group_name": "Discounted-Gemini-2",
+        "model_name": "gemini-4-hydrogen",
+        "enabled": true,
+        "input_price": 0.258498,
+        "output_price": 1.29249,
+        "cache_input_price": 0.0129249,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。该分组曾观测到额外输入 token，预算请按实际用量日志核对。"
+      },
+      {
+        "group_name": "Anti-Gemini-2",
+        "model_name": "gemini-4-hydrogen",
+        "enabled": true,
+        "input_price": 0.27,
+        "output_price": 1.35,
+        "cache_input_price": 0.0135,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
+      },
+      {
+        "group_name": "Discounted-Gemini-2",
+        "model_name": "gemini-3.8-flash",
+        "enabled": true,
+        "input_price": 0.129249,
+        "output_price": 0.646245,
+        "cache_input_price": 0.0129249,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Vertex-Gemini-3",
+        "model_name": "gemini-3.8-flash",
+        "enabled": true,
+        "input_price": 0.81,
+        "output_price": 4.05,
+        "cache_input_price": 0.081,
         "cache_create_price": null,
         "cache_create_price_1h": null,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
@@ -196,17 +284,6 @@
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
       },
       {
-        "group_name": "Azure-Gpt-1",
-        "model_name": "gpt-4o-mini-2024-07-18",
-        "enabled": true,
-        "input_price": 0.00792,
-        "output_price": 0.03168,
-        "cache_input_price": 0.00396,
-        "cache_create_price": null,
-        "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。目录预告下架时间 2027-01-13T16:00:00.000Z。"
-      },
-      {
         "group_name": "Self-Deployed-1",
         "model_name": "deepseek-v4.1-flash",
         "enabled": true,
@@ -235,6 +312,28 @@
         "input_price": 0.4752,
         "output_price": 1.4256,
         "cache_input_price": 0.015838416,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Self-Deployed-1",
+        "model_name": "MiniMax-M4",
+        "enabled": true,
+        "input_price": 0.288,
+        "output_price": 1.116,
+        "cache_input_price": 0.018,
+        "cache_create_price": null,
+        "cache_create_price_1h": null,
+        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
+      },
+      {
+        "group_name": "Self-Deployed-2",
+        "model_name": "MiniMax-M4",
+        "enabled": true,
+        "input_price": 0.48,
+        "output_price": 1.86,
+        "cache_input_price": 0.03,
         "cache_create_price": null,
         "cache_create_price_1h": null,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
