@@ -6,10 +6,13 @@ const routes = [
   ['claude-fable-5-2', 'Claude-Code-1', 'Claude-Code-2'],
   ['claude-opus-5-5', 'Kiro-Claude-1', 'Claude-Code-1'],
   ['claude-sonnet-5-5', 'Kiro-Claude-1', 'Claude-Code-1', 'Azure-Claude-1'],
+  ['gpt-6.3-astra', 'Codex-Gpt-1', 'Codex-Gpt-2'],
   ['gpt-6.2-astra', 'Codex-Gpt-1', 'Codex-Gpt-2'],
   ['gpt-6.2-sol', 'Codex-Gpt-1', 'Codex-Gpt-2'],
-  ['gemini-4-neon', 'Anti-Gemini-2'],
-  ['gemini-4-carbon', 'Anti-Gemini-2'],
+  ['gemini-4-neon', 'Discounted-Gemini-2', 'Anti-Gemini-2'],
+  ['gemini-4-carbon', 'Discounted-Gemini-2', 'Anti-Gemini-2'],
+  ['gemini-4-hydrogen', 'Discounted-Gemini-2', 'Anti-Gemini-2'],
+  ['gemini-3.8-flash', 'Discounted-Gemini-2', 'Vertex-Gemini-3'],
   ['gemini-2.5-flash', 'Anti-Gemini-2'],
   ['gemini-3.5-flash-lite', 'Anti-Gemini-2', 'Aistudio-Gemini-3'],
   ['doubao-seed-2-0-lite-260428', 'Doubao-2'],
@@ -19,6 +22,7 @@ const routes = [
   ['gpt-4o-mini-2024-07-18', 'Azure-Gpt-1'],
   ['deepseek-v4.1-flash', 'Self-Deployed-1', 'Self-Deployed-2'],
   ['deepseek-v4-pro', 'Self-Deployed-1'],
+  ['MiniMax-M4', 'Self-Deployed-1', 'Self-Deployed-2'],
   ['qwen4-max', 'Self-Deployed-2'],
   ['kimi-k3.1-pro', 'Self-Deployed-1'],
   ['grok-4.7', 'Cli-Grok-1'],
@@ -31,7 +35,7 @@ const knownTariffFields = new Set([
   'owner_by', 'completion_ratio', 'cache_ratio', 'cache_creation_ratio',
   'cache_creation_5m_ratio', 'cache_creation_1h_ratio', 'cache_creation_12h_ratio',
   'step_ratios', 'enable_groups', 'supported_endpoint_types', 'audio_ratio',
-  'sort_order', 'created_time', 'usage_count', 'translations',
+  'sort_order', 'created_time', 'usage_count', 'translations', 'supports_web_search',
 ]);
 
 function amount(value, label) {
@@ -62,6 +66,7 @@ function buildRows(feed, now) {
     for (const group of groups) {
       if (!model.enable_groups.includes(group) || !Object.hasOwn(feed.usable_group, group)) continue;
       if (model.model_type !== '对话' || model.quota_type !== 0 || model.model_price !== 0 ||
+          (Object.hasOwn(model, 'supports_web_search') && typeof model.supports_web_search !== 'boolean') ||
           Object.keys(model).some(field => !knownTariffFields.has(field))) {
         throw Error('Review changed pricing fields for ' + name);
       }
@@ -73,6 +78,10 @@ function buildRows(feed, now) {
       const base = 2 * amount(model.model_ratio, 'model_ratio') * amount(feed.group_ratio[group], 'group_ratio');
       if (!base || model.completion_ratio == null) throw Error('Missing standard prices for ' + name);
       const note = ['普通文本，每百万 token 计价。仅列经核对的模型与分组。'];
+      if (model.supports_web_search) note.push('不含联网搜索等工具费用。');
+      if (group === 'Discounted-Gemini-2' && name.startsWith('gemini-4-')) {
+        note.push('该分组曾观测到额外输入 token，预算请按实际用量日志核对。');
+      }
       if (model.audio_ratio != null) {
         amount(model.audio_ratio, 'audio_ratio');
         note.push('该模型另列音频倍率，本行仅适用于文本，不含音频输入费用。');
