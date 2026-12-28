@@ -21,6 +21,34 @@ Seedance 2.5 已暂停新试单与报价。已有任务仍可按原编号核账�
 
 **Nano Banana 2.1 pilot.** Pin `Discounted-Banana-1` and use `gemini-nano-banana-2.1` on `POST /v1/chat/completions`. Start with one 1K image. If the image and debit match, try separate batches of 4, 8 and 16 within your rate limit. At the public rate, 29 billed requests cost about $0.3306 in account credits. This estimate does not guarantee concurrency or cap spending. Disable automatic retries. Stop on a missing image or timeout and reconcile the request ID, image count, debit and any reversal before continuing. A 200 response alone does not settle the charge. [Check current rates](https://www.plusapi.cn/pricing?keyword=banana)
 
+[注册 / Register](https://www.plusapi.cn/register) · [选择令牌分组 / Set token group](https://www.plusapi.cn/console/token) · [查实际扣款 / Usage log](https://www.plusapi.cn/console/log)
+
+<details>
+<summary>用虚构商品试一张 1K 图 · One paid 1K test with the native Gemini API</summary>
+
+这是另一种接口。只选一种发送一次，避免重复扣费。千流是第三方网关。先确认令牌为 `Discounted-Banana-1`，再核对[当前价目](https://www.plusapi.cn/pricing?keyword=banana)。按 12 月 28 日展示价，1K 每计费次约 $0.0114 账户额度。关闭自动重试与跨组切换。用自己的客户端配置密钥，无需上传素材。
+
+Use this native request **instead of** the chat call above. Send it once with a token pinned to `Discounted-Banana-1`. The 1K estimate is $0.0114 in prepaid credits per billed request. Keep your key in your client and disable retries and fallback. [Native request reference](https://docs.plusapi.cn/reference/v1/v1beta/models/gemini-nano-banana-2.1%3AgenerateContent?leaf=c%3A1791529101208)
+
+`POST https://www.plusapi.cn/v1beta/models/gemini-nano-banana-2.1:generateContent`
+
+```json
+{
+  "contents": [{"role": "user", "parts": [{"text": "One matte blue bottle with a yellow cap, centered on a plain white background. No lettering."}]}],
+  "generationConfig": {
+    "imageConfig": {"aspectRatio": "1:1", "imageSize": "1K"},
+    "responseModalities": ["TEXT", "IMAGE"]
+  },
+  "response_format": "base64"
+}
+```
+
+检查 `candidates[0].content.parts[]`，找到 `inlineData.data` 并确认能解码为图片。核对瓶身、瓶盖和账单。无图或超时先停，保留时间、请求编号和可用的 `responseId`，到[客服页](https://www.plusapi.cn/customersupport)核账。不要发送密钥。
+
+Check for a decodable image in any part, then compare the output with the debit. If the image is missing or the request times out, stop and check the original log and any reversal. A no-image HTTP 200 charge remains unverified.
+
+</details>
+
 For Vidu Q3 Turbo first/last-frame clips, match `viduq3-turbo`, the token group and the resolution before multiplying by seconds. At 720p, a five-second clip is $0.215 in prepaid credits on `Vidu-1` or $0.287 on `Vidu-2`. Verify the final debit on the task receipt.
 
 For a buyer pilot, select the exact `model_name`, `group_name` and matching tier. Muse Video bills the requested duration, MiniMax H3 bills output seconds, and Muse Image bills requests. Seedream uses the units shown above. Both Veo 3.1 rates are historical pending route verification. MiniMax speech synthesis bills characters. Veo and Seedance entries in `historical_models` are for past receipts only. A missing tier or usage field leaves the estimate unknown. Reconcile the amount with the debit and any refund for the same job before comparing suppliers. [Media price file](media-prices.json) · [Four-second Muse pilot](https://www.plusapi.cn/news/focus/458) · [Paid pilot and receipt guide](https://www.plusapi.cn/news/focus/359)
