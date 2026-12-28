@@ -18,7 +18,7 @@ const routes = [
   ['doubao-seed-2-0-lite-260428', 'Doubao-2'],
   ['doubao-seed-2-1-pro-260915', 'Doubao-2'],
   ['gemini-3.5-flash', 'Vertex-Gemini-2', 'Vertex-Gemini-3'],
-  ['deepseek-v4-pro-0813', 'deepseek-1'],
+  ['deepseek-v4-pro-0813', 'deepseek-1', 'Self-Deployed-2'],
   ['gpt-4o-mini-2024-07-18', 'Azure-Gpt-1'],
   ['deepseek-v4.1-flash', 'Self-Deployed-1', 'Self-Deployed-2'],
   ['deepseek-v4-pro', 'Self-Deployed-1'],
