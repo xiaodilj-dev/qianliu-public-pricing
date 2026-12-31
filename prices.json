@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2026-12-28T09:39:02.005Z",
+    "updated_at": "2026-12-31T09:37:42.442Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -50,17 +50,6 @@
         "cache_input_price": 0.0423528,
         "cache_create_price": 1.05882,
         "cache_create_price_1h": 1.694112,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
-      },
-      {
-        "group_name": "Kiro-Claude-1",
-        "model_name": "claude-sonnet-5-5",
-        "enabled": true,
-        "input_price": 0.211776,
-        "output_price": 1.05888,
-        "cache_input_price": 0.0105888,
-        "cache_create_price": 0.26472,
-        "cache_create_price_1h": 0.423552,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。不含联网搜索等工具费用。"
       },
       {
