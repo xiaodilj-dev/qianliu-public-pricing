@@ -6,7 +6,7 @@
     "site_domain": "www.plusapi.cn",
     "currency": "USD",
     "price_unit": "per_1m_tokens",
-    "updated_at": "2027-01-02T09:22:08.443Z",
+    "updated_at": "2027-01-02T19:31:03.560Z",
     "models": [
       {
         "group_name": "Claude-Code-1",
@@ -359,17 +359,6 @@
         "cache_create_price": null,
         "cache_create_price_1h": null,
         "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。单次请求输入不超过 200000 token 时适用；超过该长度请按官网阶梯报价核算。"
-      },
-      {
-        "group_name": "Self-Deployed-1",
-        "model_name": "glm-5.3",
-        "enabled": true,
-        "input_price": 0.504,
-        "output_price": 1.584000000001,
-        "cache_input_price": 0.0936,
-        "cache_create_price": null,
-        "cache_create_price_1h": null,
-        "note": "普通文本，每百万 token 计价。仅列经核对的模型与分组。"
       },
       {
         "group_name": "Self-Deployed-1",
